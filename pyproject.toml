@@ -1,0 +1,63 @@
+[project]
+name = "llamaindex-rag"
+version = "0.1.0"
+description = "A RAG application built with LlamaIndex"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [
+    {name = "Your Name", email = "your.email@example.com"}
+]
+keywords = ["rag", "llamaindex", "llm", "ai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "llama-index-core>=0.12.0",
+    "llama-index-llms-openai>=0.3.0",
+    "llama-index-llms-openai-like>=0.3.0",
+    "llama-index-embeddings-openai>=0.3.0",
+    "llama-index-embeddings-huggingface>=0.5.0",
+    "llama-index-vector-stores-chroma>=0.3.0",
+    "llama-index-vector-stores-milvus>=0.3.0",
+    "llama-index-readers-file>=0.4.0",
+    "chromadb>=0.6.0",
+    "pymilvus>=2.5.0",
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0",
+    "tiktoken>=0.9.0",
+    "pypdf>=5.0.0",
+    "docx2txt>=0.8",
+    "beautifulsoup4>=4.13.0",
+    "html2text>=2024.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py312']
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
